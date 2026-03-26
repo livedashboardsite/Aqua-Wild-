@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquaaa Wild Water Park | Ratnagiri's #1 Water Adventure</title>
+  <meta name="description" content="Ratnagiri's ultimate water park near Ganpatipule. Thrill slides, wave pools, rain dance & more. Book tickets now on WhatsApp — easy, fast, fun.">
+  <meta name="keywords" content="water park Ratnagiri, Aquaaa Wild, Ganpatipule water park, water rides Ratnagiri, Niwali water park">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aqua:       #00BFFF;
+      --deep:       #003366;
+      --deeper:     #001428;
+      --ocean:      #001e3c;
+      --cyan:       #00FFE5;
+      --white:      #ffffff;
+      --muted:      rgba(255,255,255,0.65);
+      --glass:      rgba(0, 191, 255, 0.07);
+      --glass-b:    rgba(0, 191, 255, 0.18);
+      --glass-h:    rgba(0, 191, 255, 0.14);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--deeper); color: var(--white); overflow-x: hidden; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deeper); }
+    ::-webkit-scrollbar-thumb { background: var(--aqua); border-radius: 3px; }
+
+    /* ─── NAVBAR ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(0, 20, 40, 0.75);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(0,191,255,0.12);
+      transition: padding 0.3s, background 0.3s;
+    }
+    nav.scrolled { padding: 0.65rem 6%; background: rgba(0,20,40,0.95); }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: 1.45rem; color: var(--aqua); text-decoration: none; letter-spacing: -1px;
+    }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      font-weight: 600; transition: color 0.25s; letter-spacing: 0.3px;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta {
+      background: var(--aqua) !important; color: var(--deeper) !important;
+      padding: 0.5rem 1.3rem; border-radius: 50px; font-weight: 700 !important;
+      box-shadow: 0 0 20px rgba(0,191,255,0.35);
+    }
+    .nav-cta:hover { background: var(--cyan) !important; box-shadow: 0 0 30px rgba(0,255,229,0.5); transform: translateY(-2px); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      position: relative; height: 100vh; min-height: 680px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse 120% 80% at 50% 20%, #004080 0%, #001e3c 45%, #001428 100%);
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 50% at 50% 35%, rgba(0,191,255,0.18) 0%, transparent 70%);
+    }
+    /* Animated dots grid */
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,191,255,0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridDrift 20s linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+
+    .hero-content { position: relative; z-index: 2; max-width: 820px; padding: 0 1.5rem; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,191,255,0.1); border: 1px solid var(--glass-b);
+      backdrop-filter: blur(12px); padding: 0.4rem 1.1rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 1.8rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(2.6rem, 7vw, 5.8rem); line-height: 1.04;
+      margin-bottom: 1.4rem; animation: fadeUp 0.9s ease 0.2s both;
+    }
+    .hero-title .grad {
+      background: linear-gradient(110deg, var(--aqua) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.1rem; max-width: 520px;
+      margin: 0 auto 2.5rem; line-height: 1.75; animation: fadeUp 0.9s ease 0.35s both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.9s ease 0.5s both;
+    }
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: linear-gradient(135deg, var(--aqua) 0%, #0099cc 100%);
+      color: var(--deeper); font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 1rem; padding: 0.9rem 2.1rem; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 0 28px rgba(0,191,255,0.45); transition: all 0.3s; border: none; cursor: pointer;
+    }
+    .btn-p:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(0,191,255,0.65); background: linear-gradient(135deg, var(--cyan), var(--aqua)); }
+    .btn-s {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: transparent; color: var(--white); font-family: 'Montserrat', sans-serif;
+      font-weight: 600; font-size: 1rem; padding: 0.9rem 2.1rem; border-radius: 50px;
+      text-decoration: none; border: 1.5px solid rgba(0,191,255,0.3); transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-s:hover { border-color: var(--aqua); background: var(--glass); transform: translateY(-3px); }
+
+    /* Animated waves at bottom of hero */
+    .waves-wrap { position: absolute; bottom: -2px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+    .wave { position: absolute; bottom: 0; left: 0; width: 200%; }
+    .wave-1 { animation: waveMove 8s linear infinite; }
+    .wave-2 { animation: waveMove 12s linear infinite reverse; opacity: 0.5; }
+    @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── STATS STRIP ─────────────────────────────────────── */
+    .stats-strip {
+      background: linear-gradient(135deg, #00274d, #003a70);
+      padding: 1.6rem 6%;
+      border-bottom: 1px solid rgba(0,191,255,0.1);
+    }
+    .stats-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.2rem;
+    }
+    .stat { display: flex; align-items: center; gap: 0.75rem; }
+    .stat-ico { font-size: 1.6rem; }
+    .stat-txt strong { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--cyan); }
+    .stat-txt span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+    /* ─── GENERIC SECTION ─────────────────────────────────── */
+    section { padding: 6rem 6%; }
+    .sec-head { text-align: center; margin-bottom: 4rem; }
+    .sec-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.8rem; }
+    .sec-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.1; }
+    .sec-sub { color: var(--muted); margin-top: 0.8rem; font-size: 0.98rem; max-width: 480px; margin-inline: auto; line-height: 1.7; }
+
+    /* ─── REVEAL ──────────────────────────────────────────── */
+    .rv { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .rv.on { opacity: 1; transform: none; }
+    .rv.d1 { transition-delay: 0.08s; } .rv.d2 { transition-delay: 0.16s; } .rv.d3 { transition-delay: 0.24s; }
+    .rv.d4 { transition-delay: 0.32s; } .rv.d5 { transition-delay: 0.40s; } .rv.d6 { transition-delay: 0.48s; }
+
+    /* ─── ATTRACTIONS ─────────────────────────────────────── */
+    #attractions { background: var(--deeper); }
+    .rides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; max-width: 1200px; margin: 0 auto; }
+    .ride-card {
+      background: var(--glass); border: 1px solid var(--glass-b); border-radius: 22px;
+      padding: 2.1rem 1.8rem; transition: all 0.4s cubic-bezier(.25,.46,.45,.94);
+      position: relative; overflow: hidden;
+    }
+    .ride-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 25% 25%, rgba(0,191,255,0.12) 0%, transparent 65%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .ride-card:hover { transform: translateY(-9px); border-color: var(--aqua); box-shadow: 0 22px 60px rgba(0,191,255,0.18); }
+    .ride-card:hover::after { opacity: 1; }
+    .ride-ico { font-size: 2.6rem; margin-bottom: 1.1rem; display: block; position: relative; z-index: 1; }
+    .ride-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.18rem; margin-bottom: 0.45rem; position: relative; z-index: 1; }
+    .ride-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; position: relative; z-index: 1; }
+    .ride-lbl {
+      display: inline-block; margin-top: 1.1rem; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; padding: 0.22rem 0.8rem;
+      border-radius: 50px; background: rgba(0,191,255,0.13); color: var(--aqua);
+      border: 1px solid rgba(0,191,255,0.28); position: relative; z-index: 1;
+    }
+
+    /* ─── EXPERIENCE ──────────────────────────────────────── */
+    #experience { background: linear-gradient(180deg, var(--deeper) 0%, var(--ocean) 100%); }
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.8rem; max-width: 1100px; margin: 0 auto; }
+    .exp-card {
+      border-radius: 24px; overflow: hidden; position: relative;
+      height: 390px; transition: transform 0.4s;
+    }
+    .exp-card:hover { transform: scale(1.025); }
+    .exp-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      transition: transform 0.55s;
+    }
+    .exp-card:hover .exp-bg { transform: scale(1.07); }
+    .exp-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,10,25,0.88) 0%, rgba(0,0,0,0.1) 55%); }
+    .exp-txt { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; }
+    .exp-txt h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.55rem; margin-bottom: 0.45rem; }
+    .exp-txt p { color: rgba(255,255,255,0.78); font-size: 0.88rem; line-height: 1.65; }
+
+    /* ─── PRICING ─────────────────────────────────────────── */
+    #pricing { background: var(--deeper); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2rem; max-width: 1020px; margin: 0 auto; }
+    .price-card {
+      background: var(--glass); border: 1px solid var(--glass-b); border-radius: 26px;
+      padding: 2.6rem 2rem; text-align: center; transition: all 0.4s; position: relative; overflow: hidden;
+    }
+    .price-card.feat {
+      border-color: var(--aqua);
+      background: linear-gradient(160deg, rgba(0,191,255,0.14), rgba(0,51,102,0.45));
+      box-shadow: 0 0 50px rgba(0,191,255,0.2); transform: scale(1.04);
+    }
+    .price-card:not(.feat):hover { transform: translateY(-7px); border-color: var(--aqua); box-shadow: 0 18px 45px rgba(0,191,255,0.14); }
+    .price-badge {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: var(--aqua); color: var(--deeper);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: 0.22rem 0.8rem; border-radius: 50px;
+    }
+    .price-ico { font-size: 2.6rem; margin-bottom: 0.9rem; }
+    .price-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+    .price-amt {
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 3.2rem;
+      color: var(--aqua); line-height: 1; margin: 1rem 0;
+    }
+    .price-amt sup { font-size: 1.2rem; vertical-align: super; }
+    .price-desc { color: var(--muted); font-size: 0.84rem; line-height: 1.65; margin-bottom: 1.5rem; }
+    .price-list { list-style: none; text-align: left; margin: 1.25rem 0 1.8rem; }
+    .price-list li {
+      padding: 0.45rem 0; font-size: 0.84rem; color: rgba(255,255,255,0.82);
+      display: flex; align-items: center; gap: 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .price-list li::before { content: '✓'; color: var(--cyan); font-weight: 800; flex-shrink: 0; }
+
+    /* ─── GALLERY ─────────────────────────────────────────── */
+    #gallery { background: linear-gradient(180deg, var(--ocean), var(--deeper)); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 200px;
+      gap: 1rem; max-width: 1100px; margin: 0 auto;
+    }
+    .g-item {
+      border-radius: 16px; overflow: hidden; position: relative;
+      cursor: pointer; transition: all 0.4s;
+    }
+    .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .g-item:nth-child(4) { grid-column: span 2; }
+    .g-item:hover { transform: scale(1.03); z-index: 2; box-shadow: 0 16px 50px rgba(0,0,0,0.5); }
+    .g-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.55s; }
+    .g-item:hover .g-bg { transform: scale(1.07); }
+    .g-lbl {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 0.85rem 1rem;
+      background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, transparent 100%);
+      font-size: 0.82rem; font-weight: 600; opacity: 0; transform: translateY(8px);
+      transition: all 0.3s;
+    }
+    .g-item:hover .g-lbl { opacity: 1; transform: none; }
+
+    /* Gallery cell backgrounds */
+    .g1 { background: linear-gradient(145deg, #001e3c, #0077bb); }
+    .g2 { background: linear-gradient(145deg, #00284d, #00BFFF); }
+    .g3 { background: linear-gradient(145deg, #003060, #0099dd); }
+    .g4 { background: linear-gradient(145deg, #001428, #006699); }
+    .g5 { background: linear-gradient(145deg, #002244, #00BFFF); }
+    .g6 { background: linear-gradient(145deg, #003d6b, #00FFE5); }
+
+    .g-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 3.5rem; opacity: 0.6; }
+    .g-item:first-child .g-emoji { font-size: 5.5rem; }
+
+    /* ─── LOCATION ────────────────────────────────────────── */
+    #location { background: var(--deeper); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; max-width: 1100px; margin: 0 auto; align-items: center; }
+    .loc-info h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.9rem; margin-bottom: 1.8rem; }
+    .loc-detail {
+      display: flex; gap: 1rem; padding: 1rem 1.2rem;
+      background: var(--glass); border: 1px solid var(--glass-b); border-radius: 14px; margin-bottom: 1.1rem;
+      transition: border-color 0.3s;
+    }
+    .loc-detail:hover { border-color: var(--aqua); }
+    .loc-detail-ico { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+    .loc-detail h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--aqua); margin-bottom: 0.3rem; }
+    .loc-detail p { color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
+    .map-wrap { border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-b); height: 400px; }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ─── FINAL CTA ───────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(135deg, var(--deep), var(--deeper));
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,191,255,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #cta .sec-title { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
+    .cta-grad { background: linear-gradient(110deg, var(--aqua), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #00080f; padding: 2rem 6%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(0,191,255,0.1);
+    }
+    .f-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.25rem; color: var(--aqua); }
+    .f-logo span { color: var(--cyan); }
+    .f-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .f-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; transition: color 0.25s; }
+    .f-links a:hover { color: var(--aqua); }
+    footer p { color: var(--muted); font-size: 0.78rem; }
+
+    /* ─── WA FLOAT ────────────────────────────────────────── */
+    .wa-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: #25d366; color: #fff; border-radius: 50px;
+      padding: 0.8rem 1.6rem; display: flex; align-items: center; gap: 0.55rem;
+      text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 0.88rem; box-shadow: 0 4px 22px rgba(37,211,102,0.4);
+      transition: all 0.3s; animation: waPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,0.7); }
+    }
+    .wa-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 40px rgba(37,211,102,0.6); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 820px) {
+      nav { padding: 0.9rem 4%; }
+      .nav-links { display: none; }
+      .loc-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+      .g-item:nth-child(1) { grid-column: 1 / -1; }
+      .g-item:nth-child(4) { grid-column: 1 / -1; }
+      .stats-inner { gap: 0.8rem; }
+      .price-card.feat { transform: none; }
+      footer { flex-direction: column; text-align: center; }
+      .wa-btn span { display: none; }
+      .wa-btn { padding: 1rem; border-radius: 50%; }
+    }
+
+    /* ─── DIVIDER WAVE ────────────────────────────────────── */
+    .div-wave { display: block; width: 100%; line-height: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#">AQUAAA<span>.</span>WILD</a>
+  <ul class="nav-links">
+    <li><a href="#attractions">Rides</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#pricing">Tickets</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="https://wa.me/917XXXXXXXXX" class="nav-cta" target="_blank">🎟️ Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-pill">📍 Niwali, Ratnagiri &nbsp;·&nbsp; Near Ganpatipule</div>
+    <h1 class="hero-title">
+      Ratnagiri's Ultimate<br><span class="grad">Water Adventure</span>
+    </h1>
+    <p class="hero-sub">
+      10+ thrill rides, wave pools, rain dance, family fun & lodging — all on the Mumbai–Goa highway. Your best day out starts here.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/917XXXXXXXXX" class="btn-p" target="_blank">🎟️ Book Tickets Now</a>
+      <a href="#attractions" class="btn-s">🌊 Explore Rides</a>
+    </div>
+  </div>
+
+  <div class="waves-wrap">
+    <svg class="wave wave-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" height="80">
+      <path fill="rgba(0,191,255,0.12)" d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1350,20 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+    <svg class="wave wave-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" height="60">
+      <path fill="#001428" d="M0,40 C240,0 480,80 720,40 C960,0 1200,80 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ STATS STRIP ═══════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat rv d1"><span class="stat-ico">😄</span><div class="stat-txt"><strong>500+ Families</strong><span>Visited & Loved It</span></div></div>
+    <div class="stat rv d2"><span class="stat-ico">🎢</span><div class="stat-txt"><strong>10+ Rides</strong><span>Thrill Guaranteed</span></div></div>
+    <div class="stat rv d3"><span class="stat-ico">🛡️</span><div class="stat-txt"><strong>100% Safe</strong><span>Lifeguards on Duty</span></div></div>
+    <div class="stat rv d4"><span class="stat-ico">🕙</span><div class="stat-txt"><strong>10 AM – 5 PM</strong><span>Open Every Day</span></div></div>
+    <div class="stat rv d5"><span class="stat-ico">🏨</span><div class="stat-txt"><strong>Stay + Play</strong><span>Lodging Available</span></div></div>
+  </div>
+</div>
+
+<!-- ═══ ATTRACTIONS ════════════════════════════════════════════════ -->
+<section id="attractions">
+  <div class="sec-head rv">
+    <div class="sec-tag">Our Rides</div>
+    <h2 class="sec-title">Built for Thrills.<br>Designed for Everyone.</h2>
+    <p class="sec-sub">From heart-pumping slides to relaxing wave pools — there's something for every kind of water lover.</p>
+  </div>
+  <div class="rides-grid">
+    <div class="ride-card rv d1">
+      <span class="ride-ico">🌀</span>
+      <h3>Twister Slide</h3>
+      <p>Spin your way down a helical 30-foot drop with unexpected twists and g-force turns.</p>
+      <span class="ride-lbl">🔥 Crowd Favourite</span>
+    </div>
+    <div class="ride-card rv d2">
+      <span class="ride-ico">🌪️</span>
+      <h3>Tornado</h3>
+      <p>Get swept into a massive funnel ride — the closest thing to surfing a real ocean wave.</p>
+      <span class="ride-lbl">⚡ High Thrill</span>
+    </div>
+    <div class="ride-card rv d3">
+      <span class="ride-ico">🚀</span>
+      <h3>Super Slider</h3>
+      <p>The fastest ride in the park. Straight drop, maximum velocity, absolutely zero mercy.</p>
+      <span class="ride-lbl">⚡ Extreme</span>
+    </div>
+    <div class="ride-card rv d4">
+      <span class="ride-ico">🌊</span>
+      <h3>Wave Pool</h3>
+      <p>Real ocean-like waves in a controlled pool. Perfect for families, floaters, and first-timers.</p>
+      <span class="ride-lbl">👨‍👩‍👧 Family</span>
+    </div>
+    <div class="ride-card rv d5">
+      <span class="ride-ico">🌧️</span>
+      <h3>Rain Dance</h3>
+      <p>Music, lights, and synchronized water jets. The most social and energetic spot in the park.</p>
+      <span class="ride-lbl">🎉 Group Vibe</span>
+    </div>
+    <div class="ride-card rv d6">
+      <span class="ride-ico">🧒</span>
+      <h3>Kids Zone</h3>
+      <p>Toddler-safe splash pads, mini slides & water cannons. Designed for tiny adventurers.</p>
+      <span class="ride-lbl">👶 Safe for All</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═════════════════════════════════════════════════ -->
+<section id="experience">
+  <div class="sec-head rv">
+    <div class="sec-tag">The Vibe</div>
+    <h2 class="sec-title">Your People.<br>Your Perfect Day.</h2>
+    <p class="sec-sub">Families, college crews, corporate groups — Aquaaa Wild is built for everyone.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card rv d1">
+      <div class="exp-bg" style="background: linear-gradient(160deg, #003366, #00BFFF);"></div>
+      <div class="exp-overlay"></div>
+      <div class="exp-txt">
+        <h3>👨‍👩‍👧 Family Days</h3>
+        <p>Safe rides, shaded rest spots, a dedicated kids zone, and food stalls. Memories built every weekend.</p>
+      </div>
+    </div>
+    <div class="exp-card rv d2">
+      <div class="exp-bg" style="background: linear-gradient(160deg, #00274d, #00a3cc);"></div>
+      <div class="exp-overlay"></div>
+      <div class="exp-txt">
+        <h3>🎓 College Groups</h3>
+        <p>Rain dance, group rides, group discounts, and chaos. The best trip your batch will ever take.</p>
+      </div>
+    </div>
+    <div class="exp-card rv d3">
+      <div class="exp-bg" style="background: linear-gradient(160deg, #001e3c, #004d8a);"></div>
+      <div class="exp-overlay"></div>
+      <div class="exp-txt">
+        <h3>🎉 Private Events</h3>
+        <p>Corporate outings, birthday bashes, fests — book the full park for a completely custom experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ════════════════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="sec-head rv">
+    <div class="sec-tag">Tickets</div>
+    <h2 class="sec-title">Simple Pricing.<br>No Surprises.</h2>
+    <p class="sec-sub">Transparent pricing. Book in 30 seconds via WhatsApp.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card rv d1">
+      <div class="price-ico">🎫</div>
+      <div class="price-name">Entry Pass</div>
+      <div class="price-amt"><sup>₹</sup>XXX</div>
+      <div class="price-desc">Full access to all rides and pools. Per person, all day.</div>
+      <ul class="price-list">
+        <li>All Water Rides</li>
+        <li>Wave Pool & Rain Dance</li>
+        <li>Kids Zone Access</li>
+        <li>Changing Room Included</li>
+      </ul>
+      <a href="https://wa.me/917XXXXXXXXX" class="btn-s" style="width:100%;justify-content:center;" target="_blank">Book via WhatsApp</a>
+    </div>
+    <div class="price-card feat rv d2">
+      <span class="price-badge">🔥 Best Value</span>
+      <div class="price-ico">🎟️</div>
+      <div class="price-name">Combo Pack</div>
+      <div class="price-amt"><sup>₹</sup>XXX</div>
+      <div class="price-desc">Entry + unlimited food combo. The smart choice for a full day out.</div>
+      <ul class="price-list">
+        <li>Everything in Entry</li>
+        <li>Unlimited Snacks</li>
+        <li>1 Full Meal Included</li>
+        <li>Priority Queue Access</li>
+        <li>Locker Facility</li>
+      </ul>
+      <a href="https://wa.me/917XXXXXXXXX" class="btn-p" style="width:100%;justify-content:center;" target="_blank">Book Combo Now</a>
+    </div>
+    <div class="price-card rv d3">
+      <div class="price-ico">👥</div>
+      <div class="price-name">Group (10+)</div>
+      <div class="price-amt"><sup>₹</sup>XXX</div>
+      <div class="price-desc">Special rates for groups of 10 or more. College trips, family outings, events.</div>
+      <ul class="price-list">
+        <li>All Water Rides</li>
+        <li>Group Discount Applied</li>
+        <li>Dedicated Group Zone</li>
+        <li>Event Customization</li>
+      </ul>
+      <a href="https://wa.me/917XXXXXXXXX" class="btn-s" style="width:100%;justify-content:center;" target="_blank">Get Group Quote</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:0.83rem;margin-top:2rem;">
+    📞 Contact us for seasonal offers, private event bookings & corporate rates.
+  </p>
+</section>
+
+<!-- ═══ GALLERY ════════════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="sec-head rv">
+    <div class="sec-tag">Gallery</div>
+    <h2 class="sec-title">See the Splash.</h2>
+    <p class="sec-sub">Real moments, real smiles — straight from the park floor.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item rv d1">
+      <div class="g-bg g1" style="height:100%;"></div>
+      <span class="g-emoji">🌊</span>
+      <div class="g-lbl">Wave Pool · The Main Attraction</div>
+    </div>
+    <div class="g-item rv d2">
+      <div class="g-bg g2" style="height:100%;"></div>
+      <span class="g-emoji">🌀</span>
+      <div class="g-lbl">Twister Slide</div>
+    </div>
+    <div class="g-item rv d3">
+      <div class="g-bg g3" style="height:100%;"></div>
+      <span class="g-emoji">🌧️</span>
+      <div class="g-lbl">Rain Dance Zone</div>
+    </div>
+    <div class="g-item rv d4">
+      <div class="g-bg g4" style="height:100%;"></div>
+      <span class="g-emoji">🎉</span>
+      <div class="g-lbl">Group Events & Celebrations</div>
+    </div>
+    <div class="g-item rv d5">
+      <div class="g-bg g5" style="height:100%;"></div>
+      <span class="g-emoji">👨‍👩‍👧</span>
+      <div class="g-lbl">Family Fun Zone</div>
+    </div>
+    <div class="g-item rv d6">
+      <div class="g-bg g6" style="height:100%;"></div>
+      <span class="g-emoji">🚀</span>
+      <div class="g-lbl">Super Slider · Max Speed</div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:2.2rem;">
+    <a href="#" style="color:var(--aqua);text-decoration:none;font-weight:700;font-family:'Montserrat',sans-serif;">📸 Follow @AquaaaWild on Instagram →</a>
+  </p>
+</section>
+
+<!-- ═══ LOCATION ════════════════════════════════════════════════════ -->
+<section id="location">
+  <div class="sec-head rv">
+    <div class="sec-tag">Find Us</div>
+    <h2 class="sec-title">Easy to Reach.<br>Hard to Forget.</h2>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-info rv">
+      <h3>Plan Your Visit 🗺️</h3>
+      <div class="loc-detail">
+        <span class="loc-detail-ico">📍</span>
+        <div><h4>Address</h4><p>Aquaaa Wild Water Park, Niwali,<br>Ratnagiri, Maharashtra — 415612</p></div>
+      </div>
+      <div class="loc-detail">
+        <span class="loc-detail-ico">🛣️</span>
+        <div><h4>On the Mumbai–Goa Highway (NH-66)</h4><p>Directly accessible from the highway. 10 minutes from Ganpatipule beach. Perfect stopover on your road trip.</p></div>
+      </div>
+      <div class="loc-detail">
+        <span class="loc-detail-ico">🕙</span>
+        <div><h4>Timings</h4><p>Open Daily · 10:00 AM – 5:00 PM<br>Weekdays recommended to avoid queues.</p></div>
+      </div>
+      <div class="loc-detail">
+        <span class="loc-detail-ico">📞</span>
+        <div><h4>Contact & Booking</h4><p>WhatsApp: <a href="https://wa.me/917XXXXXXXXX" style="color:var(--aqua);">+91 7XX-XXXXXXX</a><br>DM for groups, events & special rates.</p></div>
+      </div>
+      <a href="https://maps.google.com/?q=Aquaaa+Wild+Water+Park+Niwali+Ratnagiri" target="_blank" class="btn-p" style="margin-top:1.2rem;display:inline-flex;">📍 Get Directions on Maps</a>
+    </div>
+    <div class="map-wrap rv">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30583.5!2d73.302!3d17.006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be6ec09b9ac4939%3A0x14ef6a97e374aa00!2sRatnagiri%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══════════════════════════════════════════════════ -->
+<section id="cta">
+  <div style="position:relative;z-index:1;">
+    <div class="sec-tag rv">Book in 30 Seconds</div>
+    <h2 class="sec-title rv" style="margin:1rem 0;">
+      Ready to Make<br><span class="cta-grad">a Splash?</span>
+    </h2>
+    <p class="sec-sub rv" style="font-size:1.08rem;margin-bottom:2.5rem;max-width:440px;">
+      No forms. No app downloads. Just drop us a WhatsApp message and you're booked.
+    </p>
+    <div class="hero-btns rv">
+      <a href="https://wa.me/917XXXXXXXXX" class="btn-p" target="_blank" style="font-size:1.05rem;padding:1rem 2.4rem;">💬 Book on WhatsApp</a>
+      <a href="tel:+917XXXXXXXXX" class="btn-s" style="font-size:1.05rem;padding:1rem 2.4rem;">📞 Call Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="f-logo">AQUAAA<span>.</span>WILD</div>
+  <p>© 2025 Aquaaa Wild Water Park · Niwali, Ratnagiri, Maharashtra</p>
+  <ul class="f-links">
+    <li><a href="#attractions">Rides</a></li>
+    <li><a href="#pricing">Tickets</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="https://wa.me/917XXXXXXXXX" target="_blank">WhatsApp</a></li>
+  </ul>
+</footer>
+
+<!-- ═══ WHATSAPP FLOAT ════════════════════════════════════════════════ -->
+<a href="https://wa.me/917XXXXXXXXX" class="wa-btn" target="_blank">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>Book Now</span>
+</a>
+
+<script>
+  /* ─── Scroll Reveal ─── */
+  const rvEls = document.querySelectorAll('.rv');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1 });
+  rvEls.forEach(el => io.observe(el));
+
+  /* ─── Navbar shrink on scroll ─── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ─── Smooth anchor clicks ─── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
